@@ -1,0 +1,98 @@
+@Metadata.layer: #CORE
+
+@UI: { headerInfo: { typeName: 'Conversion Data' ,
+                     typeNamePlural: 'Conversions' ,
+                     title: { type: #STANDARD , label: 'Conversion Data'  , value : 'curr_date' }  } 
+                     , presentationVariant: [ { sortOrder: [ { by: 'curr_date' , direction: #DESC  } ] } ]  }
+                     
+annotate entity zi_conversion
+    with 
+{
+
+
+@UI.facet: [
+  {
+   id : 'ConversionData' ,
+   purpose : #STANDARD ,
+   type: #IDENTIFICATION_REFERENCE ,
+   label: 'Conversion Data' ,
+   position : 10
+    }
+    
+    ]
+    
+     @UI.hidden: true
+    conv_uuid;
+     
+      @EndUserText.label: 'Plant'
+      @UI.identification: [{ position: 10 }]
+      @UI.lineItem: [{ position: 10 }]
+      @UI.selectionField: [{ position : 10 }]
+      @Consumption.valueHelpDefinition: [{ entity:{element: 'Plant', name: 'zi_plant_shrch_hlp'}, useForValidation: true }]
+     plant;
+     
+      @EndUserText.label: 'Storage Location'
+      @UI.identification: [{ position: 20 }]
+      @UI.lineItem: [{ position: 20 }]
+      @UI.selectionField: [{ position : 20 }]
+       @Consumption.valueHelpDefinition: [{ entity:{element: 'StorageLocation', name: 'zi_sloc_shrch_hlp'}, 
+      
+      additionalBinding: [{
+          localElement: 'plant',       //" <-- reads Plant from current record
+          element:      'Plant' ,      //" <-- passes it as filter to value help
+          usage:        #FILTER_AND_RESULT
+         
+        }]
+      ,
+      
+     useForValidation: true
+     
+      } ]
+      
+     s_loc;
+     
+     @EndUserText.label: 'Date'
+      @UI.identification: [{ position: 30 }]
+      @UI.lineItem: [{ position: 30 }]
+      @UI.selectionField: [{ position : 30 }]
+    curr_date;
+    
+    
+      @EndUserText.label: 'Material'
+      @UI.identification: [{ position: 40 }]
+      @UI.lineItem: [{ position: 40 }] 
+      @Consumption.valueHelpDefinition: [{ entity:{element: 'Product', name: 'zi_mat_srch_hlp'}, 
+      
+      additionalBinding: [{
+          localElement: 'plant',       //" <-- reads Plant from current record
+          element:      'Plant' ,      //" <-- passes it as filter to value help
+          usage:        #FILTER_AND_RESULT
+         
+        }]
+      ,
+      
+     useForValidation: true
+     
+      } ]
+         
+    material;
+   
+      @EndUserText.label: 'Temperature'
+      @UI.identification: [{ position: 50 }]
+      @UI.lineItem: [{ position: 50 }] 
+    temperature;
+    
+    
+      @EndUserText.label: 'Density'
+      @UI.identification: [{ position: 60 }]
+      @UI.lineItem: [{ position: 60 }] 
+    density;
+    
+      @EndUserText.label: 'Vessel Factor'
+      @UI.identification: [{ position: 70 }]
+      @UI.lineItem: [{ position: 70 }] 
+    vessel_factor;
+    
+    
+   
+}

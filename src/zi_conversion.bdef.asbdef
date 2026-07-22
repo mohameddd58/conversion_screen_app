@@ -1,0 +1,42 @@
+managed implementation in class zbp_i_conversion unique;
+strict( 2 ) ;
+
+with draft ;
+
+define behavior for zi_conversion alias Conversion
+persistent table zyt_conversion
+draft table zyt_conversion_d
+lock master
+total etag  last_changed_on
+authorization master ( global , instance )
+etag master last_changed_on
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly , numbering : managed ) conv_uuid;
+
+  determination setDefaultDate on modify { create; }
+  determination calculateVesselFactor on modify { field temperature , density ; }
+
+  validation mandatoryAllFields on save { create; update;
+   field plant; field s_loc; field material; field curr_date;  }
+
+  side effects {
+  field temperature affects field vessel_factor ;
+  field density affects field vessel_factor ;
+  }
+
+//  field ( mandatory : create , mandatory : update ) plant , s_loc , material , curr_date , density , temperature ;
+  field ( readonly ) vessel_factor ;
+
+  draft action Resume;
+  draft action Edit;
+  draft action Activate optimized ;
+  draft action Discard;
+  draft determine action Prepare {
+  validation mandatoryAllFields ;
+  }
+
+
+}

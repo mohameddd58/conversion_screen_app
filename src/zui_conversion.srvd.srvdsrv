@@ -1,0 +1,4 @@
+@EndUserText.label: 'conversion'
+define service Zui_conversion {
+  expose zi_conversion;
+}
